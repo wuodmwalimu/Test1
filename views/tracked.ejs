@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Labor Tracking Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --bg-color: #f5f7fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .header h1 i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-container {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .chart-container h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chart-container h2 i {
+            font-size: 1.3rem;
+        }
+        
+        .chart-container canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+        
+        .alert-message {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            border-left: 4px solid var(--danger);
+        }
+        
+        .alert-message i {
+            font-size: 1.2rem;
+        }
+        
+        .chart-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .chart-btn {
+            background-color: var(--light);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .chart-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .chart-btn i {
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .chart-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-heartbeat"></i>Tracked Data for Patient</h1>
+        </div>
+        
+        <div class="chart-row">
+            <!-- Dilation and Descent Chart (now first as requested) -->
+            <div class="chart-container">
+                <h2><i class="fas fa-baby"></i> Dilation & Descent</h2>
+                <div id="dilationAlert" class="alert-message" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i> Alert: Slow progress in dilation/descent
+                </div>
+                <canvas id="dilationChart"></canvas>
+                <div class="chart-actions">
+                    <button id="resetDilationZoom" class="chart-btn"><i class="fas fa-search-minus"></i> Reset Zoom</button>
+                    <button id="toggleDilation" class="chart-btn"><i class="fas fa-arrow-up"></i> Toggle Dilation</button>
+                    <button id="toggleDescent" class="chart-btn"><i class="fas fa-arrow-down"></i> Toggle Descent</button>
+                </div>
+            </div>
+            
+            <!-- Contractions Chart (now second as requested) -->
+            <div class="chart-container">
+                <h2><i class="fas fa-wave-square"></i> Contractions</h2>
+                <canvas id="contractionsChart"></canvas>
+                <div class="chart-actions">
+                    <button id="resetContractionsZoom" class="chart-btn"><i class="fas fa-search-minus"></i> Reset Zoom</button>
+                    <button id="toggleContractions" class="chart-btn"><i class="fas fa-wave-square"></i> Toggle Contractions</button>
+                </div>
+            </div>
+            
+            <!-- FHR Chart -->
+            <div class="chart-container">
+                <h2><i class="fas fa-heart"></i> Fetal Heart Rate</h2>
+                <canvas id="fhrChart"></canvas>
+                <div class="chart-actions">
+                    <button id="resetFhrZoom" class="chart-btn"><i class="fas fa-search-minus"></i> Reset Zoom</button>
+                    <button id="toggleFHR" class="chart-btn"><i class="fas fa-heart"></i> Toggle FHR</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Get patient ID from the query string
+        const patientId = '<%= patientId %>';
+        let contractionsChart, dilationChart, fhrChart;
+        let hasDilationAlert = false;
+
+        if (patientId) {
+            // Fetch data from the server
+            fetch(`/tracked-data?patientId=${patientId}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        alert('No tracked data found for this patient.');
+                        return;
+                    }
+
+                    const labels = data.map(item => item.hoursSincePartogram);
+                    
+                    // Check for slow progress in dilation (less than 1cm per hour after 4cm)
+                    const dilationData = data.map(item => item.dilation);
+                    let slowDilation = false;
+                    for (let i = 1; i < dilationData.length; i++) {
+                        if (dilationData[i-1] >= 4 && (dilationData[i] - dilationData[i-1]) < 1) {
+                            slowDilation = true;
+                            break;
+                        }
+                    }
+                    hasDilationAlert = slowDilation;
+                    
+                    // Show alert if needed
+                    if (hasDilationAlert) document.getElementById('dilationAlert').style.display = 'flex';
+
+                    // Create Contractions Chart
+                    createContractionsChart(labels, data);
+                    
+                    // Create Dilation and Descent Chart
+                    createDilationChart(labels, data);
+                    
+                    // Create FHR Chart
+                    createFhrChart(labels, data);
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        } else {
+            alert('Patient ID is missing!');
+        }
+
+        function createContractionsChart(labels, data) {
+            const ctx = document.getElementById('contractionsChart').getContext('2d');
+            contractionsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Contractions (per 10 min)',
+                            data: data.map(item => item.contractions),
+                            borderColor: 'rgba(54, 162, 235, 1)',
+                            backgroundColor: 'rgba(54, 162, 235, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' contractions/10min';
+                                }
+                            }
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true,
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'xy',
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'xy',
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Hours Since Partogram',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Contractions (per 10 min)',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            min: 0,
+                            suggestedMax: 10
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('resetContractionsZoom').addEventListener('click', function() {
+                contractionsChart.resetZoom();
+            });
+
+            document.getElementById('toggleContractions').addEventListener('click', function() {
+                const meta = contractionsChart.getDatasetMeta(0);
+                meta.hidden = meta.hidden === null ? !contractionsChart.data.datasets[0].hidden : null;
+                contractionsChart.update();
+            });
+        }
+
+        function createDilationChart(labels, data) {
+            const ctx = document.getElementById('dilationChart').getContext('2d');
+            dilationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Dilation (cm)',
+                            data: data.map(item => item.dilation),
+                            borderColor: 'rgba(75, 192, 192, 1)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Descent (station)',
+                            data: data.map(item => item.descent),
+                            borderColor: 'rgba(153, 102, 255, 1)',
+                            backgroundColor: 'rgba(153, 102, 255, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            label: 'Expected Dilation (1cm/hr)',
+                            data: data.map((item, i) => Math.min(10, 4 + (i * 1))),
+                            borderColor: 'rgba(255, 159, 64, 0.7)',
+                            borderWidth: 1,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y;
+                                        if (context.datasetIndex === 0) label += ' cm';
+                                        if (context.datasetIndex === 1) label += ' station';
+                                    }
+                                    return label;
+                                }
+                            }
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true,
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'xy',
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'xy',
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Hours Since Partogram',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            position: 'left',
+                            title: {
+                                display: true,
+                                text: 'Dilation (cm)',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            min: 0,
+                            max: 10
+                        },
+                        y1: {
+                            position: 'right',
+                            title: {
+                                display: true,
+                                text: 'Descent (station)',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            min: -5,
+                            max: 5,
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('resetDilationZoom').addEventListener('click', function() {
+                dilationChart.resetZoom();
+            });
+
+            document.getElementById('toggleDilation').addEventListener('click', function() {
+                const meta = dilationChart.getDatasetMeta(0);
+                meta.hidden = meta.hidden === null ? !dilationChart.data.datasets[0].hidden : null;
+                dilationChart.update();
+            });
+
+            document.getElementById('toggleDescent').addEventListener('click', function() {
+                const meta = dilationChart.getDatasetMeta(1);
+                meta.hidden = meta.hidden === null ? !dilationChart.data.datasets[1].hidden : null;
+                dilationChart.update();
+            });
+        }
+
+        function createFhrChart(labels, data) {
+            const ctx = document.getElementById('fhrChart').getContext('2d');
+            fhrChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Fetal Heart Rate (bpm)',
+                            data: data.map(item => item.fetalHeartRate),
+                            borderColor: 'rgba(255, 99, 132, 1)',
+                            backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.parsed.y + ' bpm';
+                                }
+                            }
+                        },
+                        zoom: {
+                            zoom: {
+                                wheel: {
+                                    enabled: true,
+                                },
+                                pinch: {
+                                    enabled: true
+                                },
+                                mode: 'xy',
+                            },
+                            pan: {
+                                enabled: true,
+                                mode: 'xy',
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Hours Since Partogram',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: 'Fetal Heart Rate (bpm)',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            suggestedMin: 100,
+                            suggestedMax: 180
+                        }
+                    }
+                }
+            });
+
+            document.getElementById('resetFhrZoom').addEventListener('click', function() {
+                fhrChart.resetZoom();
+            });
+
+            document.getElementById('toggleFHR').addEventListener('click', function() {
+                const meta = fhrChart.getDatasetMeta(0);
+                meta.hidden = meta.hidden === null ? !fhrChart.data.datasets[0].hidden : null;
+                fhrChart.update();
+            });
+        }
+    </script>
+</body>
+</html>

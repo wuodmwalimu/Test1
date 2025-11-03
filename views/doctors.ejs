@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Partograph Tracker - Doctors List</title>
+  <style>
+    table { border-collapse: collapse; width: 80%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; }
+  </style>
+</head>
+<body>
+  <h1>Doctors List</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>License</th>
+        <th>Hospital</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% doctors.forEach(function(doctor) { %>
+        <tr>
+          <td><%= doctor.id %></td>
+          <td><%= doctor.name %></td>
+          <td><%= doctor.specialty %></td>
+          <td><%= doctor.license %></td>
+          <td><%= doctor.hospital %></td>
+          <td><%= doctor.email %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <br>
+  <a href="/">Add New Doctor</a>
+</body>
+  </html>

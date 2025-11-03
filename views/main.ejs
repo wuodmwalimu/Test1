@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partograph Tracker System</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/styles.css">
+  
+      
+      
+    <style>
+  
+      <style>
+  :root {
+    --primary-color: #4f6df5;
+    --primary-light: #e8ebff;
+    --secondary-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #3b82f6;
+    --dark-color: #1f2937;
+    --light-color: #f9fafb;
+    --gray-color: #6b7280;
+    --gray-light: #e5e7eb;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --transition: all 0.3s ease;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', 'Open Sans', sans-serif;
+    background-color: #f5f7fa;
+    color: var(--dark-color);
+    line-height: 1.6;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* Header Styles */
+  .main-header {
+    background: var(--white);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-content h1 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header-content p {
+    font-size: 0.875rem;
+    color: var(--gray-color);
+  }
+
+  .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+  }
+
+  .user-profile:hover {
+    background-color: var(--primary-light);
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--primary-light);
+  }
+
+  /* Horizontal Navigation */
+  .top-nav {
+    background: var(--white);
+    padding: 0 2rem;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 76px;
+    z-index: 90;
+    overflow-x: auto;
+  }
+
+  .top-nav::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .top-nav::-webkit-scrollbar-thumb {
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+  }
+
+  .nav-menu {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-menu li {
+    position: relative;
+  }
+
+  .nav-menu li a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.25rem;
+    color: var(--gray-color);
+    text-decoration: none;
+    font-size: 0.925rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: var(--transition);
+  }
+
+  .nav-menu li a:hover,
+  .nav-menu li a.active {
+    color: var(--primary-color);
+  }
+
+  .nav-menu li a:hover::after,
+  .nav-menu li a.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .nav-menu li a i {
+    font-size: 1rem;
+  }
+
+  /* Main Content */
+  .main-content {
+    flex: 1;
+    padding: 2rem;
+  }
+
+  /* Section Styles */
+  .content-section {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .section-header h2 {
+    font-size: 1.25rem;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  /* Button Styles */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-size: 0.875rem;
+  }
+
+  .btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+  }
+
+  .btn-primary:hover {
+    background: #3a56d4;
+    box-shadow: var(--shadow);
+  }
+
+  .btn-secondary {
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+  }
+
+  .btn-secondary:hover {
+    background: var(--primary-light);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+  }
+
+  .btn-outline:hover {
+    background: var(--primary-light);
+  }
+
+  .btn-icon {
+    background: transparent;
+    color: var(--gray-color);
+    border: none;
+    padding: 0.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .btn-icon:hover {
+    background: var(--primary-light);
+    color: var(--primary-color);
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--white);
+  }
+
+  .bg-primary { background: var(--primary-color); }
+  .bg-success { background: var(--secondary-color); }
+  .bg-warning { background: var(--warning-color); }
+  .bg-info { background: var(--info-color); }
+
+  .stat-info h3 {
+    font-size: 0.875rem;
+    color: var(--gray-color);
+    margin-bottom: 0.25rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--dark-color);
+  }
+
+  .stat-change {
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .stat-change i {
+    font-size: 0.625rem;
+  }
+
+  /* Activity List */
+  .recent-activity {
+    margin-top: 2rem;
+  }
+
+  .recent-activity h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .activity-list {
+    list-style: none;
+  }
+
+  .activity-list li {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .activity-list li:last-child {
+    border-bottom: none;
+  }
+
+  .activity-icon {
+    color: var(--primary-color);
+    font-size: 1.25rem;
+    margin-top: 0.25rem;
+  }
+
+  .activity-details p {
+    margin-bottom: 0.25rem;
+  }
+
+  .activity-details small {
+    color: var(--gray-color);
+    font-size: 0.75rem;
+  }
+
+  /* Form Styles */
+  .form-container {
+    background: var(--light-color);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .form-card {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .form-group label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--dark-color);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: var(--transition);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 109, 245, 0.1);
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+    margin-top: 1rem;
+  }
+
+  /* Table Styles */
+  .table-container {
+    margin-top: 2rem;
+    overflow-x: auto;
+  }
+
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-light);
+  }
+
+  .data-table th {
+    font-weight: 600;
+    color: var(--dark-color);
+    background: var(--light-color);
+    position: sticky;
+    top: 0;
+  }
+
+  .data-table tr:hover td {
+    background: var(--primary-light);
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .status-success {
+    background: #d1fae5;
+    color: #065f46;
+  }
+
+  .status-warning {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .specialty-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--primary-light);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  /* Partograph Styles */
+  .partograph-container {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .partograph-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .partograph-chart {
+    background: var(--light-color);
+    border-radius: var(--radius-md);
+    padding: 2rem;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .chart-placeholder {
+    text-align: center;
+    color: var(--gray-color);
+  }
+
+  .chart-placeholder i {
+    color: var(--primary-light);
+    margin-bottom: 1rem;
+  }
+
+  .partograph-notes textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-light);
+    resize: vertical;
+  }
+
+  /* Reports Grid */
+  .reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .report-card {
+    background: var(--white);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+  }
+
+  .report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+
+  .report-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    font-size: 1.5rem;
+  }
+
+  .report-card h3 {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .report-card p {
+    font-size: 0.875rem;
+    color: var(--gray-color);
+    margin-bottom: 1rem;
+  }
+
+  /* Footer Styles */
+  .main-footer {
+    background: var(--dark-color);
+    color: var(--white);
+    padding: 3rem 2rem 1rem;
+    margin-top: auto;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-section h3 {
+    font-size: 1.125rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .footer-section.about p {
+    margin-bottom: 1rem;
+  }
+
+  .contact span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .footer-section.links ul {
+    list-style: none;
+  }
+
+  .footer-section.links li {
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-section.links a {
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .footer-section.links a:hover {
+    color: var(--white);
+  }
+
+  .social-links {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .social-links a {
+    color: var(--white);
+    font-size: 1.25rem;
+    transition: var(--transition);
+  }
+
+  .social-links a:hover {
+    color: var(--primary-light);
+  }
+
+  .newsletter input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.5rem;
+  }
+
+  .newsletter button {
+    width: 100%;
+    padding: 0.75rem;
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+
+  .newsletter button:hover {
+    background: #3a56d4;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.875rem;
+    color: var(--gray-light);
+  }
+
+  .footer-menu {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+
+  .footer-menu a {
+    color: var(--gray-light);
+    text-decoration: none;
+    transition: var(--transition);
+  }
+
+  .footer-menu a:hover {
+    color: var(--white);
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 1024px) {
+    .main-content {
+      padding: 1.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .main-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .user-profile {
+      align-self: flex-end;
+    }
+
+    .section-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .section-actions {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      padding: 0.5rem 1rem;
+    }
+
+    .form-actions {
+      flex-direction: column;
+    }
+  }
+  </style>
+      
+      
+      
+  </style>  
+      
+      
+      
+      
+      
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+</head>
+<body>
+  
+  
+  
+  
+
+  
+  
+  
+  
+  
+  
+  <div class="app-header">
+    <div class="header-title">
+        <i class="fas fa-baby-carriage"></i>
+        <h1>Digital Partograph Tracker <span>Maternal Monitoring System</span></h1>
+    </div>
+    <div class="user-profile">
+        <img src="/images/user-avatar.jpg" alt="User Avatar" class="avatar">
+        <span>Dr. User Name</span>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</div>
+
+<div class="horizontal-menu">
+    <ul>
+        <li><a href="#" onclick="showSection('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+        <li><a href="#" onclick="showSection('doctorz')"><i class="fas fa-user-md"></i> Doctors</a></li>
+        <li><a href="#" onclick="showSection('add-doctor')"><i class="fas fa-user-plus"></i> Add Doctor</a></li>
+        <li><a href="#" onclick="showSection('patient-data')"><i class="fas fa-procedures"></i> Patients</a></li>
+        <li><a href="#" onclick="showSection('partograph-view')"><i class="fas fa-chart-line"></i> Partograph</a></li>
+        <li><a href="#" onclick="showSection('reports')"><i class="fas fa-file-medical"></i> Reports</a></li>
+        <li><a href="trackme"><i class="fas fa-heartbeat"></i> TrackMe</a></li>
+        <li><a href="reports.ejs"><i class="fas fa-chart-pie"></i> Analytics</a></li>
+        <li><a href="appointments.ejs"><i class="fas fa-calendar-check"></i> Appointments</a></li>
+       
+<li><a href="tracked"><i class="fas fa-chart-line"></i> Partograph Charts</a></li>
+      <li><a href="register"><i class="fas fa-user-plus"></i> Register</a></li>      
+      
+      
+      
+      <li><a href="settings.ejs"><i class="fas fa-cog"></i> Settings</a></li>
+    </ul>
+</div>
+
+<div class="user-actions">
+    <a href="/register" class="btn-register"><i class="fas fa-user-plus"></i> Register</a>
+    <a href="/logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+</div>
+
+<style>
+    .app-header {
+        background: linear-gradient(135deg, #4f6df5 0%, #3a56d4 100%);
+        color: white;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .header-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .header-title i {
+        font-size: 2rem;
+        color: rgba(255,255,255,0.9);
+    }
+    
+    .header-title h1 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin: 0;
+    }
+    
+    .header-title span {
+        font-size: 1rem;
+        font-weight: 400;
+        opacity: 0.9;
+        display: block;
+        margin-top: 0.25rem;
+    }
+    
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        padding: 0.5rem 1rem;
+        border-radius: 50px;
+        background: rgba(255,255,255,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .user-profile:hover {
+        background: rgba(255,255,255,0.2);
+    }
+    
+    .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .horizontal-menu {
+        background-color: #fff;
+        padding: 0.5rem 2rem;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .horizontal-menu ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+    
+    .horizontal-menu li {
+        margin: 0;
+    }
+    
+    .horizontal-menu a {
+        display: flex;
+        align-items: center;
+        padding: 0.75rem 1.25rem;
+        color: #555;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        white-space: nowrap;
+    }
+    
+    .horizontal-menu a:hover {
+        background-color: #f0f4ff;
+        color: #4f6df5;
+    }
+    
+    .horizontal-menu a.active {
+        background-color: #4f6df5;
+        color: white;
+    }
+    
+    .horizontal-menu i {
+        margin-right: 8px;
+        font-size: 0.9rem;
+        width: 16px;
+        text-align: center;
+    }
+    
+    .user-actions {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        display: flex;
+        gap: 0.75rem;
+        z-index: 90;
+    }
+    
+    .user-actions a {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-register {
+        background: #4f6df5;
+        color: white;
+    }
+    
+    .btn-register:hover {
+        background: #3a56d4;
+        transform: translateY(-2px);
+    }
+    
+    .btn-logout {
+        background: #f8f9fa;
+        color: #555;
+    }
+    
+    .btn-logout:hover {
+        background: #e9ecef;
+        transform: translateY(-2px);
+    }
+    
+    @media (max-width: 1024px) {
+        .horizontal-menu ul {
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+        }
+        
+        .horizontal-menu::-webkit-scrollbar {
+            height: 4px;
+        }
+        
+        .horizontal-menu::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 4px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .app-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+        }
+        
+        .user-profile {
+            align-self: flex-end;
+        }
+        
+        .horizontal-menu {
+            padding: 0.5rem 1rem;
+        }
+        
+        .horizontal-menu a {
+            padding: 0.75rem 1rem;
+            font-size: 0.85rem;
+        }
+    }
+</style>
+  
+  
+  
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="main-header">
+                <div class="header-content">
+                    <h1><i class="fas fa-heartbeat"></i> Welcome to Partograph Tracker</h1>
+                    <p>Comprehensive monitoring for maternal and fetal health</p>
+                </div>
+                <div class="user-profile">
+                    <img src="/images/user-avatar.jpg" alt="User Avatar" class="avatar">
+                    <span>Dr. User Name</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-tachometer-alt"></i> Dashboard Overview</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+                    </div>
+                </div>
+                
+  
+  
+  
+  
+  
+  
+  
+  
+  <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-primary">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Patients</h3>
+                            <p class="stat-value">24</p>
+                            <p class="stat-change"><i class="fas fa-arrow-up"></i> 12% from last week</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bg-success">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Deliveries Today</h3>
+                            <p class="stat-value">5</p>
+                            <p class="stat-change"><i class="fas fa-arrow-up"></i> 2 from yesterday</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bg-warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Critical Cases</h3>
+                            <p class="stat-value">3</p>
+                            <p class="stat-change"><i class="fas fa-arrow-down"></i> 1 resolved</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon bg-info">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Active Staff</h3>
+                            <p class="stat-value">8</p>
+                            <p class="stat-change"><i class="fas fa-arrow-up"></i> 2 on duty</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="recent-activity">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <ul class="activity-list">
+                        <li>
+                            <i class="fas fa-baby activity-icon"></i>
+                            <div class="activity-details">
+                                <p>Patient <strong>Jane Doe</strong> delivered a baby girl</p>
+                                <small>2 hours ago</small>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-user-plus activity-icon"></i>
+                            <div class="activity-details">
+                                <p>New patient <strong>Mary Johnson</strong> admitted</p>
+                                <small>4 hours ago</small>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-exclamation activity-icon"></i>
+                            <div class="activity-details">
+                                <p>Alert for <strong>Sarah Williams</strong> - prolonged labor</p>
+                                <small>6 hours ago</small>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Add Doctor Form -->
+            <section id="add-doctor" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-plus"></i> Add Doctor Information</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="toggleForm('doctor-form')">
+                            <i class="fas fa-plus"></i> New Doctor Entry
+                        </button>
+                    </div>
+                </div>
+
+                <div id="doctor-form" class="form-container" style="display: none;">
+                    <form action="/add-doctor" method="POST" class="form-card">
+                        <div class="form-group">
+                            <label for="name"><i class="fas fa-user"></i> Name:</label>
+                            <input type="text" name="name" id="name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialty"><i class="fas fa-certificate"></i> Specialty:</label>
+                            <select name="specialty" id="specialty" required>
+                                <option value="Midwifery" selected>Midwifery</option>
+                                <option value="Obstetrics">Obstetrics</option>
+                                <option value="Gynecology">Gynecology</option>
+                                <option value="Maternal-Fetal Medicine">Maternal-Fetal Medicine (Perinatology)</option>
+                                <option value="Neonatology">Neonatology</option>
+                                <option value="Obstetric Anesthesiology">Obstetric Anesthesiology</option>
+                                <option value="Family Medicine">Family Medicine</option>
+                                <option value="Pediatrics">Pediatrics</option>
+                                <option value="Lactation Consulting">Lactation Consulting</option>
+                                <option value="Perinatal Psychiatry">Perinatal Psychiatry</option>
+                                <option value="Reproductive Endocrinology">Reproductive Endocrinology</option>
+                                <option value="Women's Health Nurse Practitioner">Women's Health Nurse Practitioner</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="license"><i class="fas fa-id-card"></i> License Number:</label>
+                            <input type="text" name="license" id="license" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="hospital"><i class="fas fa-hospital"></i> Hospital:</label>
+                            <select name="hospital" id="hospital" required>
+                                <option value="" disabled selected>Select Hospital</option>
+                                
+                                <!-- Kenya Hospitals -->
+                                <optgroup label="Kenya">
+                                    <option value="Kenyatta National Hospital">Kenyatta National Hospital</option>
+                                    <option value="Moi Teaching and Referral Hospital">Moi Teaching and Referral Hospital</option>
+                                    <option value="Aga Khan University Hospital">Aga Khan University Hospital</option>
+                                    <option value="Nairobi Hospital">Nairobi Hospital</option>
+                                    <option value="Mater Hospital">Mater Hospital</option>
+                                    <option value="MP Shah Hospital">MP Shah Hospital</option>
+                                    <option value="Coast General Teaching & Referral Hospital">Coast General Teaching & Referral Hospital</option>
+                                    <option value="Jaramogi Oginga Odinga Teaching & Referral Hospital">Jaramogi Oginga Odinga Teaching & Referral Hospital</option>
+                                    <option value="Tenwek Hospital">Tenwek Hospital</option>
+                                    <option value="Kijabe Hospital">Kijabe Hospital</option>
+                                </optgroup>
+                                
+                                <!-- Cameroon Hospitals -->
+                                <optgroup label="Cameroon">
+                                    <option value="Yaoundé Central Hospital">Yaoundé Central Hospital</option>
+                                    <option value="Douala General Hospital">Douala General Hospital</option>
+                                    <option value="Bamenda Regional Hospital">Bamenda Regional Hospital</option>
+                                    <option value="Buea Regional Hospital">Buea Regional Hospital</option>
+                                    <option value="Laquintinie Hospital Douala">Laquintinie Hospital Douala</option>
+                                    <option value="Yaoundé University Teaching Hospital">Yaoundé University Teaching Hospital</option>
+                                    <option value="Garoua Regional Hospital">Garoua Regional Hospital</option>
+                                    <option value="Maroua Regional Hospital">Maroua Regional Hospital</option>
+                                    <option value="Edea District Hospital">Edea District Hospital</option>
+                                    <option value="Nkongsamba District Hospital">Nkongsamba District Hospital</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email"><i class="fas fa-envelope"></i> Email:</label>
+                            <input type="email" name="email" id="email" required>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Submit
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Patient Data Section -->
+            <section id="patient-data" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-procedures"></i> Patient Management</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="toggleForm('patient-form')">
+                            <i class="fas fa-plus"></i> New Patient Entry
+                        </button>
+                    </div>
+                </div>
+
+                <div id="patient-form" class="form-container" style="display: none;">
+                    <form action="/add-patient" method="POST" class="form-card">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name"><i class="fas fa-user"></i> Patient Name:</label>
+                                <input type="text" id="name" name="name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="hospitalNo"><i class="fas fa-id-badge"></i> Hospital No.:</label>
+                                <input type="text" id="hospitalNo" name="hospitalNo" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="hospitalName"><i class="fas fa-hospital"></i> Hospital Name:</label>
+                                <input type="text" id="hospitalName" name="hospitalName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dob"><i class="fas fa-birthday-cake"></i> Date of Birth:</label>
+                                <input type="date" id="dob" name="dob" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="admissionDate"><i class="fas fa-calendar-day"></i> Date of Admission:</label>
+                                <input type="date" id="admissionDate" name="admissionDate" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="admissionTime"><i class="fas fa-clock"></i> Time of Admission:</label>
+                                <input type="time" id="admissionTime" name="admissionTime" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="rupturedMembrane"><i class="fas fa-tint"></i> Ruptured Membrane:</label>
+                                <select id="rupturedMembrane" name="rupturedMembrane" required>
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="para"><i class="fas fa-baby"></i> Para:</label>
+                                <input type="number" id="para" name="para" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="gravida"><i class="fas fa-baby"></i> Gravida:</label>
+                                <input type="number" id="gravida" name="gravida" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Register Patient
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> Clear Form
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Registered Patients Table -->
+                <div class="table-container">
+                    <h3><i class="fas fa-list"></i> Registered Patients</h3>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Hospital No.</th>
+                                    <th>Hospital</th>
+                                    <th>Admission</th>
+                                    <th>Status</th>
+                                    <th>Para</th>
+                                    <th>Gravida</th>
+                                    <th>Age</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% if (patients && patients.length > 0) { %>
+                                    <% patients.forEach(patient => { %>
+                                        <tr>
+                                            <td><%= patient.id %></td>
+                                            <td><%= patient.name %></td>
+                                            <td><%= patient.hospitalNo %></td>
+                                            <td><%= patient.hospitalName %></td>
+                                            <td><%= patient.admissionDate %><br><small><%= patient.admissionTime %></small></td>
+                                            <td><span class="status-badge <%= patient.rupturedMembrane === 'Yes' ? 'status-warning' : 'status-success' %>">
+                                                <%= patient.rupturedMembrane %>
+                                            </span></td>
+                                            <td><%= patient.para %></td>
+                                            <td><%= patient.gravida %></td>
+                                            <td>32</td>
+                                            <td>
+                                                <button class="btn-icon"><i class="fas fa-eye"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                                <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="10" class="text-center">No patients registered yet.</td>
+                                    </tr>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Doctors List Section -->
+            <section id="doctorz" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-md"></i> Doctors List</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary" onclick="showSection('add-doctor')">
+                            <i class="fas fa-plus"></i> Add Doctor
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Specialty</th>
+                                    <th>License</th>
+                                    <th>Hospital</th>
+                                    <th>Email</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% doctors.forEach((doctor) => { %>
+                                <tr>
+                                    <td><%= doctor.name %></td>
+                                    <td><span class="specialty-badge"><%= doctor.specialty %></span></td>
+                                    <td><%= doctor.license %></td>
+                                    <td><%= doctor.hospital %></td>
+                                    <td><a href="mailto:<%= doctor.email %>"><%= doctor.email %></a></td>
+                                    <td>
+                                        <button class="btn-icon"><i class="fas fa-envelope"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                        <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Partograph View -->
+            <section id="partograph-view" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-chart-line"></i> Partograph View</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-print"></i> Print
+                        </button>
+                        <button class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="partograph-container">
+                    <div class="partograph-controls">
+                        <div class="form-group">
+                            <label for="patient-select">Select Patient:</label>
+                            <select id="patient-select">
+                                <option value="">-- Select Patient --</option>
+                                <option value="1">Jane Doe (HN-12345)</option>
+                                <option value="2">Mary Johnson (HN-12346)</option>
+                                <option value="3">Sarah Williams (HN-12347)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="btn-group">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="partograph-chart">
+                        <!-- This would be replaced with actual chart rendering -->
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line fa-5x"></i>
+                            <p>Partograph chart will be displayed here</p>
+                        </div>
+                    </div>
+                    
+                    <div class="partograph-notes">
+                        <h4><i class="fas fa-clipboard"></i> Clinical Notes</h4>
+                        <textarea placeholder="Enter clinical notes here..."></textarea>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Notes
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports Section -->
+            <section id="reports" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-file-alt"></i> Reports</h2>
+                    <div class="section-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="reports-grid">
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-baby"></i>
+                        </div>
+                        <h3>Delivery Report</h3>
+                        <p>Summary of all deliveries in selected period</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-procedures"></i>
+                        </div>
+                        <h3>Patient Admissions</h3>
+                        <p>Detailed admission statistics</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Analytics</h3>
+                        <p>Visual data analysis</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                    
+                    <div class="report-card">
+                        <div class="report-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h3>Complications</h3>
+                        <p>Report on maternal complications</p>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h3><i class="fas fa-heartbeat"></i> Partograph Tracker</h3>
+                <p>Comprehensive maternal health monitoring system designed to improve obstetric care and reduce maternal and neonatal mortality.</p>
+                <div class="contact">
+                    <span><i class="fas fa-phone"></i> +254 700 123456</span>
+                    <span><i class="fas fa-envelope"></i> info@partotracker.org</span>
+                </div>
+            </div>
+            
+            <div class="footer-section links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> About</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Services</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section social">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="newsletter">
+                    <h4>Subscribe to Newsletter</h4>
+                    <form>
+                        <input type="email" placeholder="Your email address">
+                        <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Partograph Tracker System. All rights reserved.</p>
+            <div class="footer-menu">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            form.style.display = form.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => section.style.display = 'none');
+            document.getElementById(sectionId).style.display = 'block';
+            
+            // Scroll to top of section
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Initialize dashboard as default view
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('dashboard');
+        });
+    </script>
+</body>
+                      </html>
