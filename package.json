@@ -1,0 +1,35 @@
+{
+  "name": "partograph-tracker-system",
+  "version": "1.0.0",
+  "description": "A Node.js app for tracking maternal and fetal health with a partograph, using Express and SQLite.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "body-parser": "^1.20.2",
+    "ejs": "^3.1.9",
+    "dotenv": "^16.4.0",
+    "moment": "^2.29.4",
+    "helmet": "^7.0.0",
+    "cors": "^2.8.5",
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": "14.x"
+  },
+  "repository": {
+    "url": "https://glitch.com/edit/#!/partograph-tracker-system"
+  },
+  "license": "MIT",
+  "keywords": [
+    "node",
+    "express",
+    "sqlite",
+    "partograph",
+    "maternal-health"
+  ]
+}
